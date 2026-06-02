@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026暑期全托班 · 招生简章</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: #FFF9F0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+  }
+  .page {
+    width: 800px;
+    max-width: 100%;
+    background: #fff;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 8px 60px rgba(255,165,80,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(135deg, #5BB8F5 0%, #7F6FFF 100%);
+    padding: 40px 44px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    top: -100px; right: -60px;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    bottom: -60px; left: 30px;
+  }
+  .header-inner { position: relative; z-index: 1; }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .badge-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: #fff;
+    width: fit-content;
+  }
+  .badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #FFD166;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.8); }
+  }
+
+  .year-icon {
+    width: 64px; height: 64px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .header-title { text-align: center; }
+  .header-year {
+    font-size: 80px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -3px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .header-subtitle {
+    font-size: 32px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.95);
+    margin-top: 4px;
+    letter-spacing: 0.15em;
+  }
+  .header-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── BODY ─── */
+  .body { padding: 32px 44px 36px; }
+
+  /* 优惠横幅 */
+  .promo-section { margin-bottom: 28px; }
+  .promo-card {
+    background: linear-gradient(135deg, #FF8C42 0%, #FF5757 100%);
+    border-radius: 20px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 6px 24px rgba(255,87,87,0.28);
+    position: relative;
+    overflow: hidden;
+  }
+  .promo-card::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    top: -80px; right: -40px;
+  }
+  .promo-left { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+  .promo-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .promo-text { color: #fff; }
+  .promo-title { font-size: 20px; font-weight: 900; letter-spacing: 0.03em; }
+  .promo-desc { font-size: 13px; opacity: 0.85; margin-top: 3px; }
+  .promo-right {
+    background: rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 14px 20px;
+    text-align: center;
+    position: relative; z-index: 1;
+    flex-shrink: 0;
+  }
+  .promo-right .num { font-size: 40px; font-weight: 900; color: #fff; line-height: 1; }
+  .promo-right .txt { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 3px; }
+
+  /* 老带新 */
+  .referral {
+    background: #FFF4E6;
+    border: 1px solid #FFE0B2;
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .referral-icon {
+    width: 38px; height: 38px;
+    background: #FF8C42;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .referral-text { flex: 1; }
+  .referral-text .r-title { font-size: 14px; font-weight: 700; color: #E55B00; }
+  .referral-text .r-desc { font-size: 11px; color: #CC7A3A; margin-top: 2px; }
+
+  /* ─── 价格卡片区 ─── */
+  .packages-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #B0B8CC;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .packages { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+
+  .pkg {
+    background: #F8F9FC;
+    border: 1px solid #EAECF4;
+    border-radius: 18px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .pkg:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+  .pkg::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 18px 18px 0 0;
+  }
+  .pkg.july::before { background: linear-gradient(90deg, #5BB8F5, #7F6FFF); }
+  .pkg.aug::before { background: linear-gradient(90deg, #FFD166, #FF8C42); }
+  .pkg.full::before { background: linear-gradient(90deg, #FF8C42, #FF5757); }
+  .pkg.short::before { background: linear-gradient(90deg, #6DD8C8, #5BB8F5); }
+
+  .pkg-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .pkg.july .pkg-label { background: rgba(91,184,245,0.12); color: #2A9FE8; }
+  .pkg.aug .pkg-label { background: rgba(255,140,66,0.12); color: #E87020; }
+  .pkg.full .pkg-label { background: rgba(255,87,87,0.12); color: #E84040; }
+  .pkg.short .pkg-label { background: rgba(109,216,200,0.12); color: #2AAD9A; }
+
+  .pkg-name { font-size: 18px; font-weight: 700; color: #1A1F36; margin-bottom: 4px; }
+  .pkg-date { font-size: 13px; color: #8B92A8; margin-bottom: 14px; }
+  .pkg-price { display: flex; align-items: baseline; gap: 6px; }
+  .pkg-price .yuan { font-size: 16px; font-weight: 700; color: #1A1F36; }
+  .pkg-price .amount { font-size: 32px; font-weight: 900; color: #1A1F36; }
+  .pkg-price .unit { font-size: 13px; color: #8B92A8; }
+  .pkg-old-price { font-size: 12px; color: #B0B8CC; text-decoration: line-through; margin-top: 4px; }
+  .pkg-note { font-size: 12px; color: #8B92A8; margin-top: 4px; }
+  .pkg-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(135deg, #FF8C42, #FF5757);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 100px;
+    margin-top: 8px;
+  }
+
+  .pkg.full { grid-column: 1 / -1; background: linear-gradient(135deg, #FFF4E6, #FFF9F0); border-color: #FFE0B2; }
+  .pkg.full .pkg-name { font-size: 20px; }
+  .pkg.full .pkg-price .amount { font-size: 38px; color: #FF5757; }
+  .pkg.full .pkg-detail { font-size: 12px; color: #8B92A8; margin-top: 6px; }
+
+  /* ─── 服务详情 ─── */
+  .service-section { margin-top: 24px; }
+  .service-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #B0B8CC;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .service-item {
+    background: #F8F9FC;
+    border: 1px solid #EAECF4;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .service-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .si-blue { background: rgba(91,184,245,0.12); }
+  .si-orange { background: rgba(255,209,102,0.2); }
+  .si-pink { background: rgba(255,87,87,0.1); }
+  .si-green { background: rgba(109,216,200,0.12); }
+  .service-text .s-title { font-size: 15px; font-weight: 700; color: #1A1F36; }
+  .service-text .s-desc { font-size: 12px; color: #8B92A8; margin-top: 3px; line-height: 1.6; }
+
+  /* ─── 注意事项 ─── */
+  .notice {
+    margin-top: 20px;
+    background: #FFF4E6;
+    border: 1px solid #FFE0B2;
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .notice-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #E55B00;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .notice-list { list-style: none; }
+  .notice-list li {
+    font-size: 12px;
+    color: #CC7A3A;
+    padding: 4px 0;
+    display: flex; align-items: flex-start; gap: 8px;
+    line-height: 1.6;
+  }
+  .notice-list li::before { content: '•'; color: #FF8C42; font-weight: 900; flex-shrink: 0; }
+
+  /* ─── 联系栏 ─── */
+  .contact-bar {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 20px;
+    background: linear-gradient(135deg, #5BB8F5, #7F6FFF);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-bar::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    top: -80px; right: -40px;
+  }
+  .contact-item { display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
+  .contact-item .ci-icon { font-size: 18px; }
+  .contact-item .ci-label { font-size: 11px; color: rgba(255,255,255,0.6); }
+  .contact-item .ci-value { font-size: 14px; font-weight: 700; color: #fff; }
+  .contact-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.2); position: relative; z-index: 1; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #7F6FFF;
+    background: #F8F9FC;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 640px) {
+    .header-year { font-size: 48px; }
+    .packages { grid-template-columns: 1fr; }
+    .pkg.full { grid-column: 1; }
+    .service-grid { grid-template-columns: 1fr; }
+    .body { padding: 24px 20px 28px; }
+    .header { padding: 32px 24px 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="badge-wrap">
+          <div class="badge"><span class="badge-dot"></span>火热报名中</div>
+          <div class="badge">📅 6月15日前报名享优惠</div>
+        </div>
+        <div class="year-icon">🎈</div>
+      </div>
+      <div class="header-title">
+        <div class="header-year">2026</div>
+        <div class="header-subtitle">暑 假 全 托 班</div>
+        <div class="header-tagline">安全 · 充实 · 快乐，让孩子度过美好的夏天</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- 优惠 -->
+    <div class="promo-section">
+      <div class="promo-card">
+        <div class="promo-left">
+          <div class="promo-icon">🎁</div>
+          <div class="promo-text">
+            <div class="promo-title">早鸟优惠 · 限时立减</div>
+            <div class="promo-desc">6月15日前报名 7月班 / 8月班 / 全程班立减 ¥100</div>
+          </div>
+        </div>
+        <div class="promo-right">
+          <div class="num">¥100</div>
+          <div class="txt">立减</div>
+        </div>
+      </div>
+      <div class="referral">
+        <div class="referral-icon">👥</div>
+        <div class="referral-text">
+          <div class="r-title">老带新专属福利</div>
+          <div class="r-desc">老生带新生同报全程班，新生额外再减 ¥200（新生：非本中心日常/假期托管老生）</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 班次价格 -->
+    <div class="packages-title">— 班次 · 收费明细 —</div>
+    <div class="packages">
+
+      <!-- 7月班 -->
+      <div class="pkg july">
+        <div class="pkg-label">7月班</div>
+        <div class="pkg-name">7月全托班</div>
+        <div class="pkg-date">7.6 — 7.24 · 共15天</div>
+        <div class="pkg-price"><span class="yuan">¥</span><span class="amount">1,980</span><span class="unit">/ 人</span></div>
+        <div class="pkg-tag">🎯 早鸟立减 ¥100</div>
+      </div>
+
+      <!-- 8月班 -->
+      <div class="pkg aug">
+        <div class="pkg-label">8月班</div>
+        <div class="pkg-name">8月全托班</div>
+        <div class="pkg-date">8.3 — 8.28 · 19天 + 1次研学</div>
+        <div class="pkg-price"><span class="yuan">¥</span><span class="amount">2,180</span><span class="unit">/ 人</span></div>
+        <div class="pkg-tag">🎯 早鸟立减 ¥100</div>
+      </div>
+
+      <!-- 全程班 -->
+      <div class="pkg full">
+        <div class="pkg-label" style="background:rgba(255,87,87,0.15);color:#E84040;">⭐ 超值全程班</div>
+        <div class="pkg-name">暑期全程班</div>
+        <div class="pkg-date">7.6—7.24 + 8.3—8.28（7.25—8.2 假期共9天）</div>
+        <div class="pkg-price"><span class="yuan">¥</span><span class="amount">3,500</span><span class="unit">/ 人</span></div>
+        <div class="pkg-detail">
+          老带新同报全程班，新生额外再减 ¥200<br>
+          🎁 赠送 7.1—7.3 托管 + 8月精品研学1次
+        </div>
+      </div>
+
+      <!-- 短期 -->
+      <div class="pkg short">
+        <div class="pkg-label">短期</div>
+        <div class="pkg-name">零散托管</div>
+        <div class="pkg-date">临时单日 · 周一至周五</div>
+        <div class="pkg-price"><span class="yuan">¥</span><span class="amount">150</span><span class="unit">/ 天</span></div>
+        <div class="pkg-note">10天打包 ¥1,300（更划算）</div>
+        <div class="pkg-tag">📅 随需随报</div>
+      </div>
+
+    </div>
+
+    <!-- 服务细节 -->
+    <div class="service-section">
+      <div class="service-title">— 服务内容 —</div>
+      <div class="service-grid">
+        <div class="service-item">
+          <div class="service-icon si-blue">📅</div>
+          <div class="service-text">
+            <div class="s-title">开班日期</div>
+            <div class="s-desc">7月6日正式开课</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon si-orange">⏰</div>
+          <div class="service-text">
+            <div class="s-title">托管时段</div>
+            <div class="s-desc">学习 8:30—18:00 / 全天 7:30—19:30</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon si-pink">🍱</div>
+          <div class="service-text">
+            <div class="s-title">包含餐食</div>
+            <div class="s-desc">午休 + 午餐正餐 + 下午简餐</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon si-green">🚗</div>
+          <div class="service-text">
+            <div class="s-title">接送灵活</div>
+            <div class="s-desc">适配家长上下班时间</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 注意事项 -->
+    <div class="notice">
+      <div class="notice-title">📌 重要须知</div>
+      <ul class="notice-list">
+        <li>7月班、8月班、全程班可请假，请假不退费、不延期补课</li>
+        <li>全程班特殊优惠价放弃研学也不退费</li>
+        <li>名额有限，请家长提前预约锁定学位</li>
+      </ul>
+    </div>
+
+    <!-- 联系栏 -->
+    <div class="contact-bar">
+      <div class="contact-item">
+        <span class="ci-icon">📞</span>
+        <div>
+          <div class="ci-label">咨询电话</div>
+          <div class="ci-value">15264170877</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">大历山教育</div>
+</div>
+</body>
+</html>
